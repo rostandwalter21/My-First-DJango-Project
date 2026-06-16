@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Messages - MoraRent Admin</title>
+
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        Mora<span>Rent</span>
+    </div>
+
+    <ul class="menu">
+
+        <li>
+            <a href="{% url 'home' %}">
+                <i class="fa-solid fa-house"></i>
+                <span>Accueil</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'admin' %}">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'utilisateur' %}">
+                <i class="fa-solid fa-users"></i>
+                <span>Utilisateurs</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'admin_product' %}">
+                <i class="fa-solid fa-box"></i>
+                <span>Produits</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'admin_subscriptions' %}">
+                <i class="fa-solid fa-calendar"></i>
+                <span>Abonnements</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'admin_messages' %}" class="active">
+                <i class="fa-solid fa-envelope"></i>
+                <span>Messages</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'admin_testimonials' %}">
+                <i class="fa-solid fa-star"></i>
+                <span>Testimonials</span>
+            </a>
+        </li>
+
+    </ul>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+    <div class="admin-container">
+
+        <h1 class="admin-title">
+
+            Messages reçus
+
+        </h1>
+
+        <p class="admin-subtitle">
+
+            Tous les messages envoyés depuis la page de contact.
+
+        </p>
+
+        <div class="admin-grid">
+
+            {% for msg in messages_list %}
+
+            <div class="admin-card">
+
+                {% if msg.is_read %}
+
+                <span class="badge badge-success">
+
+                    Lu
+
+                </span>
+
+                {% else %}
+
+                <span class="badge badge-warning">
+
+                    Nouveau message
+
+                </span>
+
+                {% endif %}
+
+                <br><br>
+
+                <h3>
+
+                    {{ msg.subject }}
+
+                </h3>
+
+                <br>
+
+                <p>
+
+                    <strong>Nom :</strong>
+
+                    {{ msg.name }}
+
+                </p>
+
+                <p>
+
+                    <strong>Email :</strong>
+
+                    {{ msg.email }}
+
+                </p>
+
+                <br>
+
+                <p>
+
+                    {{ msg.message }}
+
+                </p>
+
+                <br>
+
+                <small>
+
+                    {{ msg.created_at|date:"d/m/Y H:i" }}
+
+                </small>
+
+                <br><br>
+
+                <div class="actions">
+
+                    {% if not msg.is_read %}
+
+                    <a
+                        href="{% url 'message_read' msg.id %}"
+                        class="btn-primary">
+
+                        Marquer comme lu
+
+                    </a>
+
+                    {% endif %}
+
+                    <a
+                        href="{% url 'message_delete' msg.id %}"
+                        class="btn-danger"
+                        onclick="return confirm('Supprimer ce message ?')">
+
+                        Supprimer
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <div class="empty-state">
+
+                <h2>
+
+                    Aucun message reçu
+
+                </h2>
+
+                <p>
+
+                    Les messages apparaîtront ici.
+
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

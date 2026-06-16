@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    {% load static %}
+    <link rel="stylesheet" href={% static "css/cart.css" %}>
+</head>
+<body>
+    <div class="payment-container">
+    
+        <div class="payment-card">
+    
+            <h1>Paiement de la location</h1>
+    
+            <div class="total-box">
+    
+                <span>Total à payer</span>
+    
+                <h2>{{ total_amount }} Ar</h2>
+    
+            </div>
+    
+            <div class="borrow-section">
+    
+                <h3>Produits loués</h3>
+    
+                {% for borrow in borrows %}
+    
+                <div class="borrow-item">
+    
+                    {{ borrow.product.title }}
+    
+                </div>
+    
+                {% endfor %}
+    
+            </div>
+    
+            <div class="owners-section">
+    
+                <h2>Envoyer le paiement à</h2>
+    
+                {% for owner in owners %}
+    
+                <div class="owner-card">
+    
+                    <div class="owner-avatar">
+    
+                        {{ owner.username|first|upper }}
+    
+                    </div>
+    
+                    <div class="owner-info">
+    
+                        <h3>
+                            {{ owner.username }}
+                        </h3>
+    
+                        <p>
+                            {{ owner.profil.payment_method }}
+                        </p>
+    
+                        <strong>
+                            {{ owner.profil.payment_number }}
+                        </strong>
+    
+                    </div>
+    
+                </div>
+    
+                {% endfor %}
+    
+            </div>
+    
+            <form
+                method="POST"
+                enctype="multipart/form-data"
+                class="payment-form"
+            >
+    
+                {% csrf_token %}
+    
+                {{ form.as_p }}
+    
+                <button type="submit">
+    
+                    Envoyer le paiement
+    
+                </button>
+    
+            </form>
+    
+        </div>
+    
+    </div>
+    
+</body>
+</html>

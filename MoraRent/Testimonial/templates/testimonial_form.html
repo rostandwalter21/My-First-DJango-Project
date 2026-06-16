@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}
+Laisser un témoignage
+{% endblock %}
+
+{% block content %}
+
+<section class="testimonial-form-section">
+
+    <div class="testimonial-form-container">
+
+        <h1>
+            Partagez votre expérience
+        </h1>
+
+        <p>
+            Votre témoignage sera vérifié par l'administrateur avant publication.
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">
+
+                Envoyer le témoignage
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

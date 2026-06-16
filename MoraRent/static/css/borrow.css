@@ -1,0 +1,130 @@
+*, *::after, *::before {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+:root{
+    --white:#FFFFFF;
+    --black:#262424;
+    --yellow:#F5E102;
+    --yellow_clair:#f9e938;
+}
+
+.borrow-container{
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    /* padding:40px; */
+    background:var(--black);
+}
+
+.borrow-card{
+    width:100%;
+    max-width:1000px;
+    background:var(--white);
+    border-radius:25px;
+    overflow:hidden;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.borrow-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.borrow-content{
+    padding:40px;
+}
+
+.borrow-content h1{
+    margin-bottom:10px;
+    color:var(--black);
+}
+
+.price{
+    font-size:25px;
+    font-weight:700;
+    color:var(--black);
+    margin-bottom:20px;
+}
+
+.desc{
+    color:#666;
+    margin-bottom:30px;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+.form-group input{
+    width:100%;
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:12px;
+    outline:none;
+}
+
+.form-group input:focus{
+    border-color:var(--yellow);
+}
+
+.borrow-btn{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:14px;
+    background:var(--yellow);
+    color:var(--black);
+    font-weight:700;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.borrow-btn:hover{
+    background:var(--yellow_clair);
+    transform:translateY(-3px);
+}
+
+@media(max-width:900px){
+
+    .borrow-card{
+        grid-template-columns:1fr;
+    }
+
+    .borrow-image{
+        height:300px;
+    }
+
+}
+
+.error-box{
+    background:#ffe0e0;
+    color:#dc2626;
+    border:1px solid #dc2626;
+    padding:12px;
+    border-radius:10px;
+    margin-bottom:20px;
+    font-size:14px;
+}
+
+.error-box ul{
+    margin:0;
+    padding-left:20px;
+}
+
+.error-box li{
+    margin:5px 0;
+}

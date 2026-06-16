@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% load static %}
+    <link rel="stylesheet" href={% static "css/product_admin.css" %}>
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html>
+
+<div class="top-actions">
+
+    <a href="{% url 'admin' %}" class="btn-back">
+
+        ← Retour au Dashboard
+
+    </a>
+
+</div>
+
+<section class="admin-products">
+
+    <h1>
+
+        Produits à vérifier
+
+    </h1>
+
+    {% for product in products %}
+
+    <div class="admin-product-card">
+
+        <img
+            src="{{ product.image.url }}"
+            alt=""
+        >
+
+        <div>
+
+            <h2>
+
+                {{ product.title }}
+
+            </h2>
+
+            <p>
+
+                {{ product.description }}
+
+            </p>
+
+            <p class="price">
+    💰 {{ product.price_per_day }} Ar / jour
+</p>
+
+            <p class="owner">
+    👤 {{ product.user.username }}
+</p>
+
+            <a
+                href="{% url 'approve_product' product.id %}"
+                class="btn-approve"
+            >
+
+                Accepter
+
+            </a>
+
+            <a
+                href="{% url 'reject_product' product.id %}"
+                class="btn-reject"
+            >
+
+                Refuser
+
+            </a>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <p>
+
+        Aucun produit en attente.
+
+    </p>
+
+    {% endfor %}
+
+</section>
+

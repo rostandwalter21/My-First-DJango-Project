@@ -1,0 +1,249 @@
+*,*::before,*::after{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+:root{
+    --white:#FFFFFF;
+    --black:#262424;
+    --yellow:#F5E102;
+    --yellow-light:#f9e938;
+    --gray:#999999;
+    --card:#1b1b1b;
+}
+/* ===========================
+   BODY
+=========================== */
+
+body{
+    min-height:100vh;
+    background:var(--card);
+    font-family:Arial, Helvetica, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px 20px;
+}
+
+/* ===========================
+   CONTAINER
+=========================== */
+
+.profil-form-section{
+    width:100%;
+    display:flex;
+    justify-content:center;
+}
+
+.profil-form-page{
+    width:100%;
+    max-width:800px;
+    background:var(--card);
+    border-radius:25px;
+    padding:40px;
+    box-shadow:
+    0 15px 40px rgba(0,0,0,.4);
+    border:1px solid rgba(255,255,255,.05);
+}
+.profil-form-page h1{
+    text-align:center;
+    color:var(--yellow);
+    margin-bottom:30px;
+    font-size:2rem;
+}
+/* ===========================
+   BOUTON RETOUR
+=========================== */
+
+.profil-btn-back{
+    display:inline-block;
+    text-decoration:none;
+    background:transparent;
+    color:var(--white);
+    border:2px solid var(--white);
+    font-weight: bold;
+    padding:10px 20px;
+    border-radius:12px;
+    margin-bottom:25px;
+    transition:.3s;
+}
+.profil-btn-back:hover{
+    background:var(--white);
+    color:var(--black);
+    font-weight: bold;
+}
+/* ===========================
+   FORMULAIRE
+=========================== */
+.profil-modif-form{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+.profil-modif-form p{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+/* Labels */
+.profil-modif-form label{
+    color:var(--white);
+    font-weight:600;
+    font-size:.95rem;
+}
+/* Inputs */
+.profil-modif-form input,
+.profil-modif-form textarea,
+.profil-modif-form select{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:var(--black);
+    color:white;
+    font-size:15px;
+    outline:none;
+    transition:.3s;
+}
+/* Focus */
+.profil-modif-form input:focus,
+.profil-modif-form textarea:focus,
+.profil-modif-form select:focus{
+    border:2px solid var(--yellow);
+    background:#363636;
+}
+/* Textarea */
+.profil-modif-form textarea{
+    min-height:120px;
+    resize:vertical;
+}
+/* Upload fichier */
+.profil-modif-form input[type="file"]{
+    padding:12px;
+    background:#2a2a2a;
+    color:white;
+    cursor:pointer;
+}
+/* ===========================
+   BOUTON SAVE
+=========================== */
+.profil-btn-submit{
+    margin-top:15px;
+    background:var(--yellow);
+    color:var(--black);
+    border:none;
+    padding:15px;
+    border-radius:12px;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.3s;
+}
+.profil-btn-submit:hover{
+    background:var(--yellow-light);
+    transform:translateY(-2px);
+}
+
+/* ===========================
+   ERREURS DJANGO
+=========================== */
+.errorlist{
+    list-style:none;
+    background:#5e1b1b;
+    color:#ffb4b4;
+    padding:10px;
+    border-radius:10px;
+    margin-top:5px;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media(max-width:768px){
+
+    .profil-form-page{
+        padding:25px;
+    }
+
+    .profil-form-page h1{
+        font-size:1.7rem;
+    }
+
+}
+
+@media(max-width:480px){
+
+    body{
+        padding:15px;
+    }
+
+    .profil-form-page{
+        padding:20px;
+        border-radius:18px;
+    }
+
+    .profil-btn-back{
+        width:100%;
+        text-align:center;
+    }
+
+}
+
+
+/* -------------------reviewform----------------------- */
+.review-section{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#111;
+    padding:30px;
+}
+
+.review-container{
+    width:100%;
+    max-width:600px;
+    background:#1b1b1b;
+    padding:30px;
+    border-radius:20px;
+}
+
+.review-container h1{
+    color:#F5E102;
+    margin-bottom:20px;
+}
+
+.review-container h3{
+    color:white;
+    margin-bottom:20px;
+}
+
+.review-container label{
+    color:white;
+}
+
+.review-container input,
+.review-container textarea,
+.review-container select{
+    width:100%;
+    padding:12px;
+    margin-top:5px;
+    margin-bottom:15px;
+    border-radius:10px;
+    border:none;
+    background:#2c2c2c;
+    color:white;
+}
+
+.review-container button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#F5E102;
+    color:#262424;
+    font-weight:bold;
+    cursor:pointer;
+}

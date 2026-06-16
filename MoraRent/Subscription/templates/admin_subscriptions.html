@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="admin-subscriptions">
+
+    <h1>
+        Demandes d'abonnement
+    </h1>
+
+    {% for payment in payments %}
+
+    <div class="payment-card">
+
+        <h2>
+            {{ payment.user.username }}
+        </h2>
+
+        <p>
+            Plan demandé :
+            {{ payment.plan }}
+        </p>
+
+        <p>
+            Montant :
+            {{ payment.amount }} Ar
+        </p>
+
+        <p>
+            Référence :
+            {{ payment.payment_reference }}
+        </p>
+
+        <a
+            href="{{ payment.payment_capture.url }}"
+            target="_blank"
+        >
+            Voir la capture
+        </a>
+
+        <br><br>
+
+        <a
+            href="{% url 'accept_subscription' payment.id %}"
+        >
+            Accepter
+        </a>
+
+        <a
+            href="{% url 'reject_subscription' payment.id %}"
+        >
+            Refuser
+        </a>
+
+    </div>
+
+    {% empty %}
+
+    <p>
+        Aucune demande en attente.
+    </p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

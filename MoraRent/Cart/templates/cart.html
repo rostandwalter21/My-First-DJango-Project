@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    {% load static %}
+    <link rel="stylesheet" href={% static "css/cart.css" %}>
+</head>
+<body>
+    
+
+<div class="cart-container">
+
+    <h1 class="cart-title">
+        Mon panier
+    </h1>
+
+    {% if items %}
+
+    <div class="cart-grid">
+
+        {% for item in items %}
+
+        <div class="cart-card">
+
+            <img src="{{ item.product.image.url }}" alt="">
+
+            <div class="cart-content">
+
+                <h3>
+                    {{ item.product.title }}
+                </h3>
+
+                <div class="price">
+                    {{ item.product.price_per_day }} Ar / jour
+                </div>
+
+                <a href="{% url 'remove_cart_item' item.id %}"
+                   class="remove-btn">
+                    Supprimer
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="cart-footer">
+
+        <div class="total">
+            Total journalier :
+            {{ total }} Ar
+        </div>
+
+        <a href="{% url 'borrow_cart' %}"
+           class="checkout-btn">
+            Continuer la location
+        </a>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-cart">
+
+        Votre panier est vide.
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

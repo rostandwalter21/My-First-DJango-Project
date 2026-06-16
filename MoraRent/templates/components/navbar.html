@@ -1,0 +1,77 @@
+<section class="navbar-header">
+    <nav class="navbar">
+        <!-- logo -->
+        <h1 class="logo">Mora
+            <span>Rent</span>
+        </h1>
+        <!-- fin logo -->
+        <!-- navigation -->
+        <ul class="nav-links">
+            <li>
+                <a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Acceuil</a>
+            </li>
+            <li>
+                <a href="{% url 'product_view' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Produit</a>
+            </li>
+            <li>
+                <a href="#propriétaire">Mettre en location</a>
+            </li>
+            <li>
+                <a href="#contact">Contact</a>
+            </li>
+            <li>
+                <a href="#faq">A propos</a>
+            </li>
+        </ul>
+        <!-- fin navigation -->
+        <!-- navigation à droite du navbar -->
+
+        <button class="menu-toggle" id="menuToggle">
+    <span></span>
+    <span></span>
+    <span></span>
+</button>
+
+        <div class="nav-right">
+            <!-- ------pagnier------- -->
+            <a href="{% url 'cart' %}" class="cart-link">
+                <i class="fa-solid fa-cart-shopping"></i>
+                {% if cart_count > 0 %}
+                <span class="cart-count">
+                    {{ cart_count }}
+                </span>
+                {% endif %}
+            </a>
+            <!-- profil -->
+            {% if user.is_authenticated %}
+            <a href="{% url 'profil' %}">
+                <div class="nav-avatar-ring">
+                    <div class="nav-avatar-inner">
+                        {% if profil_global.avatar %}
+                        <img src="{{ profil_global.avatar.url }}" id="avatarImg" alt="Photo de profil">
+                        {% else %}
+                        <div class="avatar">
+                            {{ user.username|first|upper }}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </a>
+            <!-- fin profil -->
+            <!-- salutation -->
+            <span class="nav-hello">Bonjour, {{ profil_global.user.username }} 😁</span>
+            <!-- fin salutation -->
+            <!-- deconnexion -->
+            <a href="{% url 'logout' %}">
+                <button class="btn-login">Déconnexion</button>
+            </a>
+            <!-- fin boutton deconnexion -->
+            <!-- boutton connexion et inscription -->
+            {% else %}
+            <a href="{% url 'login' %}" class="btn-login">Se connecter</a>
+            <a href="{% url 'sign_in' %}" class="btn-singup">S'inscrire gratuitement</a>
+            {% endif %}
+            <!-- fin boutton inscription et connexion -->
+        </div>
+    </nav>
+</section>

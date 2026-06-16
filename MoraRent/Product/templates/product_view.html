@@ -1,0 +1,273 @@
+{% extends "base.html" %}
+
+{% block title %}Nos Produits{% endblock title %}
+
+{% block content %}
+<section class="product-section">
+
+    <!-- Recherche -->
+    <div class="product-search-bar">
+        <div class="product-search-row">
+
+            <!-- Barre de recherche -->
+            <div class="product-search-wrap">
+                <form action="" method="GET">
+                    <input type="text" name="recherche" value="{{ query }}" placeholder="Recherche - perceuse, appareil photo, scooter, etc..." class="product-search-input">
+                    <button class="product-search-btn">
+                        <i class="fas fa-magnifying-glass"></i>
+                    </button>
+                    {% if query %}
+                    <a href="{% url 'product_view' %}" class="btn btn-edit">Reinitialiser</a>
+                    {% endif %}
+  
+                    {% comment %}
+                    <!-- Conserver la catégorie sélectionnée lors de la recherche -->
+                    {% if selected_category %}
+                    <input type="hidden" name="category" value="{{ selected_category }}">
+                    {% endif %}
+                    <!-- <button type="submit" class="btn btn-show">Rechercher</button> -->
+                    {% if query or selected_category %}
+                    <a href="{% url 'recette_list' %}" class="btn btn-edit">Réinitialiser</a>
+                    {% endif %} {% endcomment %}
+                </form>
+
+            </div>
+            {% comment %}
+            <!-- Boutons filtre par catégorie -->
+            <div style="margin-bottom: 15px; display: flex; gap: 8px; flex-wrap: wrap;">
+                {% if query or selected_category %}
+                <a href="{% url 'recette_list' %}" class="btn btn-edit">Réinitialiser</a>
+                {% endif %}
+
+                {% for category in categories %}
+                <a href="?category={{ category.id }}{% if query %}&q={{ query }}{% endif %}" class="btn {% if selected_category == category.id|stringformat:'s' %}btn-show{% else %}btn-edit{% endif %}">
+                    {{ category.title }}
+                </a>
+                {% endfor %}
+            </div>
+            {% endcomment %}
+        </div>
+
+        {% if user.is_authenticated %}
+        <div class="product-add">
+            <button class="product-add-btn" id="openModal">
+                Add +
+            </button>
+        </div>
+        {% endif %}
+
+    </div>
+    <!-- fin barre de recherche -->
+
+    <!-- image -->
+    <div class="product-header"></div>
+    <div class="product-grid">
+
+        {% for product in product %}
+        <!-- Carte 1 -->
+        <div class="product-card">
+            {% if product.image %}
+            <img src="{{ product.image.url }}" alt="product.title">
+            {% else %}
+            <span class="product.title">Pas d'image</span>
+            {% endif %}
+
+            {% if product.is_featured %}
+            <div class="featured-badge">
+                ⭐ PREMIUM
+            </div>
+            {% endif %}
+
+            <span class="product-badge {% if product.statut_calcule == 'loué' %}b-loue{% else %}b-dispo{% endif %}">{{ product.statut_calcule }}</span>
+
+            <div class="product-overlay">
+                <div class="product-info-static">
+                    <div class="product-card-title">
+                        <h3>{{ product.title }}</h3>
+                    </div>
+                    <div class="product-price-wrap">
+                        <span class="price-product">{{ product.price_per_day }} Ar</span>
+                        <span class="product-per">/ jour</span>
+                    </div>
+                </div>
+
+                <div class="product-info-hover">
+                    <div class="product-owner">
+                        <a href="{% url 'profil_public' product.user.profil.id %}">
+                            <div class="product-avatar-ring">
+                                <div class="product-avatar-inner">
+                                    {% if product.user.profil.avatar %}
+                                    <img src="{{ product.user.profil.avatar.url }}" alt="Avatar" class="avatar-img">
+                                    {% else %}
+                                    <div class="product-avatar">
+                                        {{ product.user.username|first|upper }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </a>
+                        <span class="product-owner-name">{{ product.user.username }}</span>
+                        <span class="product-check">✔</span>
+                    </div>
+                    <div class="product-loc">
+                        <p>
+                            Caution : {{ product.caution_price }} Ar
+                        </p>
+                    </div>
+                    <div class="product-price-wrap product-price-hover">
+                        <span class="price-product">{{ product.price_per_day }} Ar</span>
+                        <span class="product-per">/ jour</span>
+                    </div>
+                    <div class="product-btn-row">
+                        <a href="{% url 'read_product' product.id %}" class="product-btn-d {% if product.statut_calcule == 'loué' and not product.is_borrowed_by_me %}full-width{% endif %}">
+                            Voir détails
+                        </a>
+                        {% if product.statut_calcule == 'disponible' %}
+                        <a href="{% url 'add_to_cart' product.id %}" class="product-btn-r">
+                            Ajouter au panier
+                        </a>
+                        {% elif product.is_borrowed_by_me %}
+                        <a href="{% url 'return_product' product.id %}" class="product-btn-return">
+                            Rendre
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Pagination -->
+{% if page_obj.paginator.num_pages > 1 %}
+
+<div class="pagination">
+
+    {% if page_obj.has_previous %}
+
+    <a href="?page=1{% if query %}&recherche={{ query }}{% endif %}">
+        «
+    </a>
+
+    <a href="?page={{ page_obj.previous_page_number }}{% if query %}&recherche={{ query }}{% endif %}">
+        Précédent
+    </a>
+
+    {% endif %}
+
+    {% for num in page_obj.paginator.page_range %}
+
+        {% if page_obj.number == num %}
+
+            <span class="current-page">
+
+                {{ num }}
+
+            </span>
+
+        {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+
+            <a href="?page={{ num }}{% if query %}&recherche={{ query }}{% endif %}">
+
+                {{ num }}
+
+            </a>
+
+        {% endif %}
+
+    {% endfor %}
+
+    {% if page_obj.has_next %}
+
+    <a href="?page={{ page_obj.next_page_number }}{% if query %}&recherche={{ query }}{% endif %}">
+        Suivant
+    </a>
+
+    <a href="?page={{ page_obj.paginator.num_pages }}{% if query %}&recherche={{ query }}{% endif %}">
+        »
+    </a>
+
+    {% endif %}
+
+</div>
+
+{% endif %}
+
+
+
+
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal-content">
+        <button class="close-modal" id="closeModal" type="button">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <h2>
+            Ajouter un produit
+        </h2>
+        <form method="POST" enctype="multipart/form-data" action="{% url 'add_product' %}">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="submit-btn">
+                Publier
+            </button>
+        </form>
+    </div>
+</div>
+<script>
+
+const openModal =
+document.getElementById(
+    "openModal"
+);
+
+const closeModal =
+document.getElementById(
+    "closeModal"
+);
+
+const modal =
+document.getElementById(
+    "modalOverlay"
+);
+
+openModal.addEventListener(
+    "click",
+    () => {
+
+        modal.classList.add(
+            "active"
+        );
+
+    }
+);
+
+closeModal.addEventListener(
+    "click",
+    () => {
+
+        modal.classList.remove(
+            "active"
+        );
+
+    }
+);
+
+modal.addEventListener(
+    "click",
+    (e) => {
+
+        if(
+            e.target === modal
+        ){
+
+            modal.classList.remove(
+                "active"
+            );
+
+        }
+
+    }
+);
+</script>
+{% endblock content %}

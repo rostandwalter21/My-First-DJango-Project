@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    {% load static %}
+    <link rel="stylesheet" href={% static "css/borrow.css" %}>
+</head>
+<body>
+    <div class="borrow-container">
+    
+        <div class="borrow-card">
+    
+            <!-- IMAGE -->
+    
+            <div class="borrow-image">
+    
+                <img src="{{ product.image.url }}" alt="">
+    
+            </div>
+    
+            <!-- CONTENT -->
+    
+            <div class="borrow-content">
+    
+                <h1>{{ product.title }}</h1>
+    
+                <div class="price">
+                    {{ product.price_per_day }} Ar / jour
+                </div>
+    
+                <p class="desc">
+                    {{ product.description }}
+                </p>
+    
+                <form method="POST">
+                    
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                    <div class="error-box">
+                        {% for error in form.non_field_errors %}
+                        <p>{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+    
+    
+                    <div class="form-group">
+    
+                        <label>Date début</label>
+    
+                        {{ form.start_date }}
+    
+                    </div>
+    
+                    <div class="form-group">
+    
+                        <label>Date fin</label>
+    
+                        {{ form.end_date }}
+    
+                    </div>
+    
+                    <div class="form-group">
+    
+                        <label>Caution</label>
+    
+                        {{ form.caution_price }}
+    
+                    </div>
+    
+                    <button type="submit" class="borrow-btn">
+                        Continuer vers le paiement
+                    </button>
+    
+                </form>
+    
+            </div>
+    
+        </div>
+    
+    </div>
+    
+</body>
+</html>
+

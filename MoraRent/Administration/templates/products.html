@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Produits - MoraRent Admin</title>
+
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        Mora<span>Rent</span>
+    </div>
+
+    <ul class="menu">
+
+        <li>
+            <a href="{% url 'home' %}">
+                <i class="fa-solid fa-house"></i>
+                <span>Accueil</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'admin' %}">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'utilisateur' %}">
+                <i class="fa-solid fa-users"></i>
+                <span>Utilisateurs</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'admin_product' %}" class="active">
+                <i class="fa-solid fa-box"></i>
+                <span>Produits</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'admin_subscriptions' %}">
+                <i class="fa-solid fa-crown"></i>
+                <span>Abonnements</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'admin_messages' %}">
+                <i class="fa-solid fa-envelope"></i>
+                <span>Messages</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'admin_testimonials' %}">
+                <i class="fa-solid fa-star"></i>
+                <span>Testimonials</span>
+            </a>
+        </li>
+
+    </ul>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+    <div class="admin-container">
+
+        <div class="header-top">
+
+            <div>
+
+                <h1 class="admin-title">
+
+                    Gestion des Produits
+
+                </h1>
+
+                <p class="admin-subtitle">
+
+                    Consultez et gérez tous les produits de la plateforme.
+
+                </p>
+
+            </div>
+
+            <a
+                href="{% url 'admin_products' %}"
+                class="btn-primary"
+            >
+
+                Produits en attente
+
+            </a>
+
+        </div>
+
+        <div class="table-container">
+
+            <table class="admin-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Image</th>
+                        <th>Titre</th>
+                        <th>Description</th>
+                        <th>Prix / jour</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for product in product %}
+
+                    <tr>
+
+                        <td>
+
+                            {% if product.image %}
+
+                            <img
+                                src="{{ product.image.url }}"
+                                alt="{{ product.title }}"
+                                class="table-image"
+                            >
+
+                            {% else %}
+
+                            Aucun visuel
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            <strong>
+
+                                {{ product.title }}
+
+                            </strong>
+
+                        </td>
+
+                        <td>
+
+                            {{ product.description|truncatechars:80 }}
+
+                        </td>
+
+                        <td>
+
+                            {{ product.price_per_day }} Ar
+
+                        </td>
+
+                        <td>
+
+                            {% if product.statut_calcule == 'loué' %}
+
+                            <span class="badge badge-danger">
+
+                                Loué
+
+                            </span>
+
+                            {% else %}
+
+                            <span class="badge badge-success">
+
+                                Disponible
+
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            <div class="actions">
+
+                                <a
+                                    href="{% url 'product_update' product.id %}"
+                                    class="btn-primary"
+                                >
+
+                                    Modifier
+
+                                </a>
+
+                                <a
+                                    href="{% url 'product_delete' product.id %}"
+                                    class="btn-danger"
+                                    onclick="return confirm('Supprimer ce produit ?')"
+                                >
+
+                                    Supprimer
+
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="6">
+
+                            <div class="empty-state">
+
+                                Aucun produit trouvé.
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

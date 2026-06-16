@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Utilisateurs - MoraRent Admin</title>
+
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        Mora<span>Rent</span>
+    </div>
+
+    <ul class="menu">
+
+        <li>
+            <a href="{% url 'home' %}">
+                <i class="fa-solid fa-house"></i>
+                <span>Accueil</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'admin' %}">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'utilisateur' %}" class="active">
+                <i class="fa-solid fa-users"></i>
+                <span>Utilisateurs</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'admin_product' %}">
+                <i class="fa-solid fa-box"></i>
+                <span>Produits</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'admin_subscriptions' %}">
+                <i class="fa-solid fa-crown"></i>
+                <span>Abonnements</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'admin_messages' %}">
+                <i class="fa-solid fa-envelope"></i>
+                <span>Messages</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'admin_testimonials' %}">
+                <i class="fa-solid fa-star"></i>
+                <span>Testimonials</span>
+            </a>
+        </li>
+
+    </ul>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+    <div class="admin-container">
+
+        <h1 class="admin-title">
+
+            Gestion des Utilisateurs
+
+        </h1>
+
+        <p class="admin-subtitle">
+
+            Consultez les profils enregistrés sur la plateforme.
+
+        </p>
+
+        <div class="table-container">
+
+            <table class="admin-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Profil</th>
+                        <th>Nom d'utilisateur</th>
+                        <th>Téléphone</th>
+                        <th>Rôle</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for profil in profil %}
+
+                    <tr>
+
+                        <td>
+
+                            <div class="avatar-ring">
+
+                                <div class="avatar-inner">
+
+                                    {% if profil.avatar %}
+
+                                    <img
+                                        src="{{ profil.avatar.url }}"
+                                        alt="{{ profil.user.username }}"
+                                    >
+
+                                    {% else %}
+
+                                    {{ profil.user.username|first|upper }}
+
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+                        <td>
+
+                            <strong>
+
+                                {{ profil.user.username }}
+
+                            </strong>
+
+                        </td>
+
+                        <td>
+
+                            {{ profil.numero_phone }}
+
+                        </td>
+
+                        <td>
+
+                            {% if profil.role == 'admin' %}
+
+                            <span class="badge badge-warning">
+
+                                Administrateur
+
+                            </span>
+
+                            {% else %}
+
+                            <span class="badge badge-success">
+
+                                Utilisateur
+
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="4">
+
+                            <div class="empty-state">
+
+                                Aucun utilisateur trouvé.
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

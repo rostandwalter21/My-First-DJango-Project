@@ -1,0 +1,110 @@
+body{
+    background:#f5f5f5;
+    font-family: Arial, sans-serif;
+    margin:0;
+    padding:30px;
+}
+
+/* CONTAINER */
+.container{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    max-width:900px;
+    margin:auto;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+}
+
+/* TITRE */
+.container h1{
+    margin-bottom:25px;
+    color:#262424;
+    font-size:28px;
+}
+
+/* CARDS */
+.info-card{
+    margin-bottom:20px;
+    padding:20px;
+    border:1px solid #eee;
+    border-radius:15px;
+    background:#fff;
+    transition:0.2s ease;
+}
+
+.info-card:hover{
+    transform:translateY(-2px);
+    box-shadow:0 6px 18px rgba(0,0,0,0.06);
+}
+
+.info-card h2{
+    margin-bottom:15px;
+    color:#262424;
+    font-size:20px;
+    border-left:4px solid #F5E102;
+    padding-left:10px;
+}
+
+/* TEXTES */
+.info-card p{
+    margin:8px 0;
+    color:#333;
+}
+
+.info-card strong{
+    color:#262424;
+}
+
+/* IMAGES */
+.proof-img{
+    width:100%;
+    max-width:400px;
+    border-radius:12px;
+    border:2px solid #eee;
+    margin-top:10px;
+    transition:0.3s ease;
+}
+
+.proof-img:hover{
+    transform:scale(1.02);
+}
+
+/* ACTION BUTTONS */
+.action-row{
+    display:flex;
+    gap:15px;
+    margin-top:25px;
+    flex-wrap:wrap;
+}
+
+/* BUTTON BASE */
+.btn{
+    text-decoration:none;
+    padding:12px 20px;
+    border-radius:10px;
+    font-weight:600;
+    transition:0.2s ease;
+    display:inline-block;
+}
+
+/* ACCEPT */
+.accept{
+    background:#F5E102;
+    color:#262424;
+}
+
+.accept:hover{
+    background:#f9e938;
+    transform:translateY(-2px);
+}
+
+/* REJECT */
+.reject{
+    background:#262424;
+    color:white;
+}
+
+.reject:hover{
+    background:black;
+    transform:translateY(-2px);
+}

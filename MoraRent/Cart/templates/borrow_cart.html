@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    {% load static %}
+    <link rel="stylesheet" href={% static "css/cart.css" %}>
+</head>
+<body>
+    
+<div class="borrow-container">
+
+    <div class="borrow-card">
+
+        <h1>Location groupée</h1>
+
+        <h2>Produits sélectionnés</h2>
+
+        <div class="products-list">
+
+            {% for item in items %}
+
+            <div class="product-item">
+
+                <h3>{{ item.product.title }}</h3>
+
+                <p>
+                    {{ item.product.price_per_day }} Ar / jour
+                </p>
+                <p>
+                    Caution : {{ item.product.caution_price }} Ar
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="total-day">
+
+            Total journalier :
+            {{ total_per_day }} Ar
+
+        </div>
+
+        <form method="POST" class="borrow-form">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="btn-calculate">
+                Calculer
+            </button>
+
+        </form>
+
+        {% if total_price %}
+
+        <div class="summary">
+
+            <h2>Récapitulatif</h2>
+
+            <div class="summary-item">
+                <span>Nombre de jours</span>
+                <strong>{{ days }}</strong>
+            </div>
+
+            <div class="summary-item">
+                <span>Prix journalier</span>
+                <strong>{{ total_per_day }} Ar</strong>
+            </div>
+
+            <div class="summary-item">
+                <span>Total Caution</span>
+                <strong>{{ total_caution }} Ar</strong>
+            </div>
+
+            <div class="summary-total">
+                Net à payer :
+                {{ total_price }} Ar
+            </div>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <input type="hidden"
+                       name="start_date"
+                       value="{{ form.start_date.value }}">
+
+                <input type="hidden"
+                       name="end_date"
+                       value="{{ form.end_date.value }}">
+
+                <button
+                    type="submit"
+                    name="confirm_borrow"
+                    class="btn-payment">
+
+                    Continuer vers le paiement
+
+                </button>
+
+            </form>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

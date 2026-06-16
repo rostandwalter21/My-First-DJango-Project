@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Abonnements - MoraRent Admin</title>
+
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        Mora<span>Rent</span>
+    </div>
+
+    <ul class="menu">
+
+        <li>
+            <a href="{% url 'home' %}">
+                <i class="fa-solid fa-house"></i>
+                <span>Accueil</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'admin' %}">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'utilisateur' %}">
+                <i class="fa-solid fa-users"></i>
+                <span>Utilisateurs</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'admin_product' %}">
+                <i class="fa-solid fa-box"></i>
+                <span>Produits</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'admin_subscriptions' %}" class="active">
+                <i class="fa-solid fa-crown"></i>
+                <span>Abonnements</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'admin_messages' %}">
+                <i class="fa-solid fa-envelope"></i>
+                <span>Messages</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'admin_testimonials' %}">
+                <i class="fa-solid fa-star"></i>
+                <span>Testimonials</span>
+            </a>
+        </li>
+
+    </ul>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+    <div class="admin-container">
+
+        <h1 class="admin-title">
+
+            Demandes d'abonnement
+
+        </h1>
+
+        <p class="admin-subtitle">
+
+            Vérifiez les paiements et activez les abonnements Premium ou Business.
+
+        </p>
+
+        <div class="admin-grid">
+
+            {% for payment in payments %}
+
+            <div class="admin-card">
+
+                <h3>
+
+                    {{ payment.user.username }}
+
+                </h3>
+
+                <br>
+
+                <p>
+
+                    <strong>Plan :</strong>
+
+                    {{ payment.plan }}
+
+                </p>
+
+                <p>
+
+                    <strong>Montant :</strong>
+
+                    {{ payment.amount }} Ar
+
+                </p>
+
+                <p>
+
+                    <strong>Référence :</strong>
+
+                    {{ payment.payment_reference }}
+
+                </p>
+
+                <br>
+
+                <a
+                    href="{{ payment.payment_capture.url }}"
+                    target="_blank"
+                    class="btn-primary">
+
+                    Voir la capture
+
+                </a>
+
+                <br><br>
+
+                <div class="actions">
+
+                    <a
+                        href="{% url 'accept_subscription' payment.id %}"
+                        class="btn-primary">
+
+                        Accepter
+
+                    </a>
+
+                    <a
+                        href="{% url 'reject_subscription' payment.id %}"
+                        class="btn-danger">
+
+                        Refuser
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <div class="empty-state">
+
+                <h2>
+
+                    Aucune demande en attente
+
+                </h2>
+
+                <p>
+
+                    Toutes les demandes ont déjà été traitées.
+
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

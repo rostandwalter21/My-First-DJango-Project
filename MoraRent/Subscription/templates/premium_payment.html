@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="subscription-payment">
+
+    <h1>
+        Abonnement Premium
+    </h1>
+
+    <h2>
+        10 000 Ar / mois
+    </h2>
+
+    <div class="payment-info">
+
+        <h3>
+            Envoyer le paiement à :
+        </h3>
+
+        <p>
+            MVola : 034 13 763 27
+        </p>
+
+        <p>
+            Orange Money : 032 XX XXX XX
+        </p>
+
+        <p>
+            Airtel Money : 033 XX XXX XX
+        </p>
+
+    </div>
+
+    <form
+        method="POST"
+        enctype="multipart/form-data"
+    >
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">
+
+            Envoyer la demande
+
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,94 @@
+
+{% extends "base.html" %}
+{% block title %}Payment en attente{% endblock title %}
+{% block content %}
+<div class="payments-container">
+    <h1>Demandes de location</h1>
+    {% for item in payment_data %}
+    <div class="payment-card">
+        <div class="payment-header">
+            <div>
+                <h2>
+                    {{ item.payment.borrower.username }}
+                </h2>
+                <span class="payment-status">
+                    {{ item.payment.status }}
+                </span>
+            </div>
+            <div class="payment-total">
+                {{ item.owner_total }} Ar
+            </div>
+        </div>
+        <div class="payment-info">
+            <p>
+                <strong>Référence :</strong>
+                {{ item.payment.payment_reference }}
+            </p>
+            <h3>Produits demandés</h3>
+            <h3>Mes produits concernés</h3>
+            {% for data in item.owner_borrows %}
+            <div class="borrow-product">
+                <img src="{{ data.borrow.product.image.url }}" alt="">
+                <div class="borrow-details">
+                    <h4>
+                        {{ data.borrow.product.title }}
+                    </h4>
+                    <p>
+                        Du
+            {{ data.borrow.start_date|date:"d/m/Y" }}
+            au
+            {{ data.borrow.end_date|date:"d/m/Y" }}
+                    </p>
+                    <p>
+                        Prix location :
+            {{ data.borrow.total_price }} Ar
+                    </p>
+                    <p>
+                        Caution :
+            {{ data.borrow.product.caution_price }} Ar
+                    </p>
+                    <h4>
+                        Total à recevoir :
+            {{ data.total_receive }} Ar
+                    </h4>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <h3>Justificatifs</h3>
+        <div class="images-grid">
+            <div class="image-card">
+                <span>Capture paiement</span>
+                <a href="{{ item.payment.payment_capture.url }}" target="_blank">
+                    <img src="{{ item.payment.payment_capture.url }}" alt="">
+                </a>
+            </div>
+            <div class="image-card">
+                <span>CIN Recto</span>
+                <a href="{{ payment.cin_front_image.url }}" target="_blank">
+                    <img src="{{ item.payment.cin_front_image.url }}" alt="">
+                </a>
+            </div>
+            <div class="image-card">
+                <span>CIN Verso</span>
+                <a href="{{ payment.cin_back_image.url }}" target="_blank">
+                    <img src="{{ item.payment.cin_back_image.url }}" alt="">
+                </a>
+            </div>
+        </div>
+        <div class="actions">
+            <a href="{% url 'accept_group_payment' item.payment.id %}" class="btn-accept">
+                Accepter
+            </a>
+            <a href="{% url 'reject_group_payment' item.payment.id %}" class="btn-reject">
+                Refuser
+            </a>
+        </div>
+    </div>
+    {% empty %}
+    <div class="empty-state">
+        Aucune demande de location.
+    </div>
+    {% endfor %}
+</div>
+{% endblock content %}

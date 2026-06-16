@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% load static %}
+    <link rel="stylesheet" href={% static "css/borrow_detail.css" %}>
+    <title>Document</title>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Vérification de la demande</h1>
+
+    <div class="info-card">
+
+        <h2>Informations de location</h2>
+
+        <p>
+            <strong>Produit :</strong>
+            {{ borrow.product.title }}
+        </p>
+
+        <p>
+            <strong>Emprunteur :</strong>
+            {{ borrow.borrower.username }}
+        </p>
+
+        <p>
+            <strong>Date début :</strong>
+            {{ borrow.start_date }}
+        </p>
+
+        <p>
+            <strong>Date fin :</strong>
+            {{ borrow.end_date }}
+        </p>
+
+        <p>
+            <strong>Caution :</strong>
+            {{ borrow.caution_price }} Ar
+        </p>
+
+        <p>
+            <strong>Total :</strong>
+            {{ borrow.total_price }} Ar
+        </p>
+
+    </div>
+
+    <div class="info-card">
+
+        <h2>Paiement</h2>
+
+        <p>
+            <strong>Méthode :</strong>
+            {{ borrow.payment.get_payment_method_display }}
+        </p>
+
+        <p>
+            <strong>Référence :</strong>
+            {{ borrow.payment.payment_reference }}
+        </p>
+
+        <p>
+            <strong>Montant :</strong>
+            {{ borrow.payment.amount }} Ar
+        </p>
+
+        {% if borrow.payment.description %}
+        <p>
+            <strong>Description :</strong>
+            {{ borrow.payment.description }}
+        </p>
+        {% endif %}
+
+    </div>
+
+    <div class="info-card">
+
+        <h2>CIN</h2>
+
+        <img
+            src="{{ borrow.payment.cin_front_image.url }}"
+            class="proof-img"
+            alt="CIN">
+
+    </div>
+
+    <div class="info-card">
+
+        <h2>Selfie avec CIN</h2>
+
+        <img
+            src="{{ borrow.payment.cin_selfie_image.url }}"
+            class="proof-img"
+            alt="Selfie">
+
+    </div>
+
+    <div class="info-card">
+
+        <h2>Capture du paiement</h2>
+
+        <img
+            src="{{ borrow.payment.payment_capture.url }}"
+            class="proof-img"
+            alt="Paiement">
+
+    </div>
+
+    <div class="action-row">
+
+        <a href="{% url 'accepte_borrow_product' borrow.id %}"
+           class="btn accept">
+            Accepter
+        </a>
+
+        <a href="{% url 'reject_borrow_product' borrow.id %}"
+           class="btn reject">
+            Refuser
+        </a>
+
+    </div>
+
+</div>
+
+    
+</body>
+</html>

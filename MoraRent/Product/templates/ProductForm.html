@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    {% load static %}
+    <link rel="stylesheet" href= {% static "css/productform.css" %}>
+</head>
+<body>
+    
+<body>
+
+<div class="overlay">
+
+    <div class="form-page">
+
+        <a href="{% url 'product_view' %}" class="btn-back">
+            ✕
+        </a>
+
+        <h1>Ajouter un produit</h1>
+
+        {% if form.errors %}
+        <div class="error-message">
+            {{ form.errors }}
+        </div>
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">
+                Publier
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</body>
+</html>

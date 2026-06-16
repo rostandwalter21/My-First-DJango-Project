@@ -1,0 +1,76 @@
+.container{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+}
+
+h1{
+    margin-bottom:25px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#F5E102;
+    padding:15px;
+    text-align:left;
+}
+
+td{
+    padding:15px;
+    border-bottom:1px solid #eee;
+}
+
+tr:hover{
+    background:#fafafa;
+}
+
+.status{
+    padding:8px 15px;
+    border-radius:20px;
+    font-size:14px;
+    font-weight:600;
+}
+
+.pending{
+    background:#fff7c2;
+}
+
+.accepted{
+    background:#d4f7dc;
+    color:#15803d;
+}
+
+.rejected{
+    background:#ffe0e0;
+    color:#dc2626;
+}
+
+.btn{
+    text-decoration:none;
+    padding:10px 15px;
+    border-radius:10px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.accept{
+    background:#F5E102;
+    color:#262424;
+}
+
+.accept:hover{
+    background:#f9e938;
+}
+
+.reject{
+    background:#262424;
+    color:white;
+}
+
+.reject:hover{
+    background:black;
+}

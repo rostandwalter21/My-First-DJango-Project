@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Details{% endblock title %}
+
+{% block content %}
+<section class="detail-section">
+    <!-- PRODUCT -->
+    <div class="details-product-section">
+        <!-- Image -->
+        <div class="details-image-panel">
+            {% if product.image %}
+            <img src="{{ product.image.url }}" alt="product.title">
+            {% else %}
+            <span class="plat.title">Pas d'image</span>
+            {% endif %}
+        </div>
+        <!-- Info -->
+        <div class="details-info-panel">
+            <div class="details-head-detail">
+                <!-- <p class="product-category">Clothing · Laptops &amp; Desktops</p> -->
+                <h1 class="details-product-name">{{ product.title }}</h1>
+                {% if user == product.user %}
+                <div class="btn-detail">
+                    <a href="{% url 'product_update' product.id %}" class="btn-modif-detail">Modifier</a>
+                    <a href="{% url 'product_delete' product.id %}" class="btn-delete-detail" onclick="return confirm('Supprimer ce produit ?')"><i class="fas fa-trash-can"></i></a>
+                </div>
+                {% endif %}
+            </div>
+            <div class="details-price-block">
+                <span class="details-price">{{ product.price_per_day }} Ar</span>
+                <span class="details-per">/ jour</span>
+                <span>
+                    <p>
+                        <strong>Caution :</strong>
+                        {{ product.caution_price }} Ar
+                    </p>
+                </span>
+            </div>
+            <!-- Specs -->
+            <div>
+                <p class="specs-title">Caractéristiques</p>
+                <div class="specs-grid">
+                    <div class="spec-item">
+                        <p class="spec-label">Marque</p>
+                        <p class="spec-value">Nike</p>
+                    </div>
+                    <div class="spec-item">
+                        <p class="spec-label">Type</p>
+                        <p class="spec-value">Training / Cross-fit</p>
+                    </div>
+                    <div class="spec-item">
+                        <p class="spec-label">Couleur</p>
+                        <p class="spec-value">Blanc / Noir</p>
+                    </div>
+                    <div class="spec-item">
+                        <p class="spec-label">Catégorie</p>
+                        <p class="spec-value">{{ product.categorie }}</p>
+                    </div>
+                </div>
+            </div>
+            <!-- CTA -->
+            <a href="{% url 'create_borrow' product.id %}" class="details-rent-btn">Louer Maintenant</a>
+            <div class="details-meta-block">
+                <div>
+                    <strong>Catégories :</strong>
+                    Clothing, Laptops &amp; Desktops
+                </div>
+                <div>
+                    <strong>Tag :</strong>
+                    blouse
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- DESCRIPTION TABS -->
+    <div class="details-desc-section">
+        <div class="details-desc-tabs">
+            <span class="details-desc-tab">Description</span>
+        </div>
+        <div class="desc-body">
+            <div class="details-desc-profil">
+                <div class="details-owner">
+                    <div class="details-avatar-ring">
+                        <div class="details-avatar-inner">
+                            {% if product.user.profil.avatar %}
+                            <img src="{{ product.user.profil.avatar.url }}" alt="Avatar" class="avatar-img">
+                            {% else %}
+                            <div class="details-avatar">
+                                {{ product.user.username|first|upper }}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <span class="details-owner-name">{{ product.user.username }}</span>
+                    <span class="check">✔</span>
+                </div>
+            </div>
+            <div class="details-desc-text">
+                <p>{{ product.description }}</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock content %}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>MoraRent — Inscription</title>
+        {% load static %}
+        <link rel="stylesheet" href= {% static "css/account.css" %}>
+    </head>
+    <body>
+        <section class="register-section">
+            <div class="register-card">
+                <!-- LEFT -->
+                <div class="register-left">
+                    <div class="register-brand">
+                        <h1>
+                            Mora
+                            <span>Rent</span>
+                        </h1>
+                        <p>accédez à tout, sans tout posséder.</p>
+                    </div>
+                </div>
+                <!-- RIGHT -->
+                <div class="register-panel">
+                    <div class="register-panel-head">
+                        <h2>Sign Up</h2>
+                    </div>
+                    <form class="auth-form" method="POST">
+                        {% csrf_token %}
+                        <!-- Prénom + Nom -->
+                        <div class="register-row-2">
+                            <div class="register-field">
+                                <label for="prenom">Prénom</label>
+                                {{ form.first_name }}
+                                {% if form.first_name.errors %}
+                                <div class="form-error">{{ form.first_name.errors.0 }}</div>
+                                {% endif %}
+                                <div class="hint" id="h-prenom"></div>
+                            </div>
+                            <div class="register-field">
+                                <label for="nom">Nom</label>
+                                {{ form.last_name }}
+                                {% if form.last_name.errors %}
+                                <div class="form-error">{{ form.last_name.errors.0 }}</div>
+                                {% endif %}
+                                <div class="hint" id="h-nom"></div>
+                            </div>
+                        </div>
+                        <!-- Email -->
+                        <div class="register-field">
+                            <label for="email">Email</label>
+                            {{ form.email }}
+                            {% if form.email.errors %}
+                            <div class="form-error">{{ form.email.errors.0 }}</div>
+                            {% endif %}
+                            <div class="hint" id="h-email"></div>
+                        </div>
+                        <!-- Username -->
+                        <div class="register-field">
+                            <label for="username">Nom d'utilisateur</label>
+                            {{ form.username }}
+                            {% if form.username.errors %}
+                            <div class="form-error">{{ form.username.errors.0 }}</div>
+                            {% endif %}
+                            <div class="hint" id="h-username"></div>
+                        </div>
+                        <!-- Mot de passe -->
+                        <div class="register-field">
+                            <label for="pwd">Mot de passe</label>
+                            <div class="register-wrap">
+                                {{ form.password1 }}
+                                {% if form.password1.errors %}
+                                <div class="form-error">{{ form.password1.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <!-- Confirmation -->
+                        <div class="register-field">
+                            <label for="confirm">Confirmer le mot de passe</label>
+                            <div class="register-wrap">
+                                {{ form.password2 }}
+                                {% if form.password2.errors %}
+                                <div class="form-error">{{ form.password2.errors.0 }}</div>
+                                {% endif %}
+                                <button class="register-eye" onclick="togglePwd('id_password2',this)">
+                                    <svg
+                                        width="15"
+                                        height="15"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    >
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                        <circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        {% if form.non_field_errors %}
+                        <div class="form-error" style="margin-bottom: 12px;">
+                            {{ form.non_field_errors.0 }}
+                        </div>
+                        {% endif %}
+                        <button class="register-btn" id="submitBtn" onclick="submit()">Créer mon compte</button>
+                    </form>
+                    <p class="register-foot">
+                        Déjà un compte ?
+                        <a href="{% url 'login' %}">Se connecter</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+    </body>
+</html>

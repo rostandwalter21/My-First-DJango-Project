@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="reject-page">
+
+    <div class="reject-card">
+
+        <h1>
+
+            Refuser le produit
+
+        </h1>
+
+        <h3>
+
+            {{ product.title }}
+
+        </h3>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <label>
+
+                Motif du refus
+
+            </label>
+
+            <textarea
+                name="comment"
+                rows="6"
+                required
+            ></textarea>
+
+            <button type="submit">
+
+                Refuser le produit
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

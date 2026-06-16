@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Login</title>
+        {% load static %}
+        <link rel="stylesheet" href={% static "css/account.css" %}>
+    </head>
+    <body>
+        <section class="login-section">
+            <div class="login-card">
+                <!-- LEFT -->
+                <div class="login-left">
+                    <div class="login-brand">
+                        <h1>
+                            Mora
+                            <span>Rent</span>
+                        </h1>
+                        <p>accédez à tout, sans tout posséder.</p>
+                    </div>
+                </div>
+                <!-- RIGHT -->
+                <div class="login-panel">
+                    <div class="login-panel-head">
+                        <h2>Log In</h2>
+                    </div>
+                    {% if error %}
+                    <div class="login-error">
+                        {{ error }}
+                    </div>
+                    {% endif %}
+                    <form action="" method="POST">
+                        {% csrf_token %}
+                        <div class="login-field">
+                            <label for="email">Email</label>
+                            <input
+                                class="form-input"
+                                type="email"
+                                id="email"
+                                placeholder="your@email.com"
+                                name="email"
+                                required
+                            >
+                        </div>
+                        <div class="login-field">
+                            <label for="pwd">Password</label>
+                            <input
+                                class="form-input"
+                                type="password"
+                                id="pwd"
+                                placeholder="••••••••"
+                                name="password"
+                                required
+                            >
+                        </div>
+                        <button class="login-btn-main">Log In</button>
+                    </form>
+                    <p class="login-foot">
+                        Don't have an account?
+                        <a href="{% url 'sign_in' %}">Sign up</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+    </body>
+</html>

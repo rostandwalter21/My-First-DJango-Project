@@ -1,0 +1,495 @@
+{% extends "base.html" %}
+{% block title %}MoraRent - Home{% endblock title %}
+
+{% load static %}
+{% block content %}
+<!-- début carousel -->
+<div class="carousel">
+    <div class="list">
+        {% for s in slide %}
+            {% if s.image %}
+        <div class="item">
+            <img src="{{ s.image.url }}" alt="">
+            <div class="content">
+                <div class="title">
+                    Empruntez ce qu'il
+                    <br>
+                    vous faut,
+                    <em>
+                        sans
+                        <br>
+                        tout acheter
+                    </em>
+                </div>
+                <div class="des">
+                    Des milliers d'objets du quotidien disponibles près de chez vous.
+                </div>
+                <div class="carousel-btn">
+                    <button></button>
+                    <a href="{% url 'product_view' %}" class="button btn-prod">Parcourir les objets</a>
+                    <a href="{% url 'product_view' %}" class="button btn-loc">Mettre le mien en location</a>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        {% endfor %}
+        <div class="time"></div>
+    </div>
+    <div class="arrows">
+        <button class="prev"></button>
+        <button class="next"></button>
+    </div>
+</div>
+<!-- section presentation -->
+<div class="presentation-up">
+    <h1>
+        Accédez à tout,
+        <span>sans tout posséder</span>
+    </h1>
+</div>
+<!-- section presentation -->
+<section class="presentation-section">
+    <!-- presentation title -->
+    <!-- clip paath -->
+    <div class="cercle"></div>
+    <div class="presentation-down">
+        <div class="presentation-texte">
+            <div class="presentation-question">
+                <h1>
+                    Et si ce dont vous avez
+                    <span>besoin</span>
+                    existait déjà,
+                </h1>
+                <h1>
+                    juste
+                    <span>à coté de vous</span>
+                    sans que vous le sachiez ?
+                </h1>
+            </div>
+            <div class="presentation-desc">
+                <p>
+                    Avec MoraRent, accédez rapidement aux objets dont vous avez besoin, au moment où vous en avez besoin. Une solution simple, économique et collaborative pour louer et partager en toute confiance.
+                </p>
+            </div>
+            <div class="presentation-steps">
+                <div class="presentation-reveal">
+                    <span class="step-icon">🔍</span>
+                    <div class="step-title">Cherchez ce qu'il    vous faut</div>
+                    <div class="step-desc">Parcourez des milliers d'objets disponibles, filtrés par catégorie, date de disponibilité et distance maximale.</div>
+                </div>
+                <div class="presentation-reveal">
+                    <span class="step-icon">📅</span>
+                    <div class="step-title">Réservez en un clic</div>
+                    <div class="step-desc">Choisissez vos dates, réglez en ligne. Le propriétaire est notifié et confirme en moins d'une heure.</div>
+                </div>
+                <div class="presentation-reveal">
+                    <span class="step-icon">🤝</span>
+                    <div class="step-title">Récupérez et profitez</div>
+                    <div class="step-desc">Retrouvez le propriétaire,      récupérez l'objet, utilisez-le. Retournez-le propre et laissez un avis. C'est tout !</div>
+                </div>
+            </div>
+        </div>
+        <div class="presentation-image">
+            <img src= {% static "/image/38084984_8585670.png" %} alt=""></div></div>
+</section>
+    <!-- --------------------product---------------------- -->
+    <section class="home-products">
+        <div class="home-products-header">
+            <h2>
+                Nos objets populaires
+            </h2>
+            <p>
+                Découvrez quelques objets disponibles à la location sur MoraRent.
+            </p>
+        </div>
+        <section class="product-section">
+            <div class="product-grid">
+                {% for product in product %}
+                <!-- Carte 1 -->
+                <div class="product-card">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="product.title">
+                    {% else %}
+                    <span class="product.title">Pas d'image</span>
+                    {% endif %}
+    
+                {% if product.is_featured %}
+                    <div class="featured-badge">
+                        ⭐ PREMIUM
+                    </div>
+                    {% endif %}
+                    <span class="product-badge {% if product.statut_calcule == 'loué' %}b-loue{% else %}b-dispo{% endif %}">{{ product.statut_calcule }}</span>
+                    <div class="product-overlay">
+                        <div class="product-info-static">
+                            <div class="product-card-title">
+                                <h3>{{ product.title }}</h3>
+                            </div>
+                            <div class="product-loc">
+                                <svg viewBox="0 0 24 24" fill="rgba(255,255,255,0.7)">
+                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                </svg>
+                                Antananarivo, Isoraka
+                            </div>
+                            <div class="product-price-wrap">
+                                <span class="price-product">{{ product.price_per_day }} Ar</span>
+                                <span class="product-per">/ jour</span>
+                            </div>
+                        </div>
+                        <div class="product-info-hover">
+                            <div class="product-stars">
+                                <svg viewBox="0 0 24 24">
+                                    <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+                                </svg>
+                                <strong>4.8</strong>
+                                <span>(25 avis)</span>
+                            </div>
+                            <div class="product-owner">
+                                <a href="{% url 'profil_public' product.user.profil.id %}">
+                                    <div class="product-avatar-ring">
+                                        <div class="product-avatar-inner">
+                                            {% if product.user.profil.avatar %}
+                                            <img src="{{ product.user.profil.avatar.url }}" alt="Avatar" class="avatar-img">
+                                            {% else %}
+                                            <div class="product-avatar">
+                                                {{ product.user.username|first|upper }}
+                                            </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </a>
+                                <span class="product-owner-name">{{ product.user.username }}</span>
+                                <span class="product-check">✔</span>
+                            </div>
+                            <div class="product-loc">
+                                <p>
+                                    Caution :
+        {{ product.caution_price }} Ar
+                                </p>
+                            </div>
+                            <div class="product-price-wrap product-price-hover">
+                                <span class="price-product">{{ product.price_per_day }} Ar</span>
+                                <span class="product-per">/ jour</span>
+                            </div>
+                            <div class="product-btn-row">
+                                <a href="{% url 'read_product' product.id %}" class="product-btn-d {% if product.statut_calcule == 'loué' and not product.is_borrowed_by_me %}full-width{% endif %}">
+                                    Voir détails
+                                </a>
+                                {% if product.statut_calcule == 'disponible' %}
+                                <a href="{% url 'add_to_cart' product.id %}" class="product-btn-r">
+                                    Ajouter au panier
+                                </a>
+                                {% elif product.is_borrowed_by_me %}
+                                <a href="{% url 'return_product' product.id %}" class="product-btn-return">
+                                    Rendre
+                                </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        <div class="home-products-footer">
+            <a href="{% url 'product_view' %}" class="home-see-all">
+                Découvrir tous les produits →
+            </a>
+        </div>
+    </section>
+    <!-- -------------------Testimonial--------------- -->
+    <section class="home-testimonials">
+        <h2>
+            Ce que disent nos utilisateurs
+        </h2>
+        <div class="testimonial-grid">
+            {% for testimonial in testimonials %}
+            <div class="testimonial-card">
+                <div class="testimonial-user">
+                    {% if testimonial.user.profil.avatar %}
+                    <img src="{{ testimonial.user.profil.avatar.url }}">
+                    {% endif %}
+                    <h3>
+                        {{ testimonial.user.username }}
+                    </h3>
+                </div>
+                <div class="testimonial-stars">
+                    {% for i in "12345" %}
+                    {% if forloop.counter <= testimonial.rating %}
+                    ⭐
+                    {% endif %}
+                {% endfor %}
+                </div>
+                <p>
+                    "{{ testimonial.content }}"
+                </p>
+            </div>
+            {% endfor %}
+        </div>
+        {% if user.is_authenticated %}
+        <div class="testimonial-action">
+            <a href="{% url 'add_testimonial' %}">
+                ✍️ Laisser un témoignage
+            </a>
+        </div>
+        {% endif %}
+    </section>
+    <!-- --------------------------subscription--------------------- -->
+    <div class="plans-container">
+        <h1>
+            Choisissez votre abonnement
+        </h1>
+        <div class="plans-grid">
+            <!-- FREE -->
+            <div class="plan-card">
+                <h2>FREE</h2>
+                <h3>0 Ar / mois</h3>
+                <ul>
+                    <li>5 produits maximum</li>
+                    <li>Location d'objets</li>
+                    <li>Réception d'avis</li>
+                </ul>
+                {% if subscription.plan == 'free' %}
+                <button disabled>
+                    Plan actuel
+                </button>
+                {% endif %}
+            </div>
+            <!-- PREMIUM -->
+            <div class="plan-card premium">
+                <h2>PREMIUM</h2>
+                <h3>10 000 Ar / mois</h3>
+                <ul>
+                    <li>Produits illimités</li>
+                    <li>Badge Premium</li>
+                    <li>Statistiques avancées</li>
+                    <li>Mise en avant</li>
+                </ul>
+                <a href="{% url 'premium_payment' %}">
+                    Passer Premium
+                </a>
+            </div>
+            <!-- BUSINESS -->
+            <div class="plan-card business">
+                <h2>BUSINESS</h2>
+                <h3>50 000 Ar / mois</h3>
+                <ul>
+                    <li>Tout Premium</li>
+                    <li>Boutique personnalisée</li>
+                    <li>Badge Business</li>
+                    <li>Priorité dans les recherches</li>
+                </ul>
+                <a href="#">
+                    Passer Business
+                </a>
+            </div>
+        </div>
+    </div>
+    <!-- --------------comment fonctionne MoraRent------------- -->
+    <section class="how-it-works">
+        <div class="section-title">
+            <h2>Comment fonctionne MoraRent ?</h2>
+            <p>
+                Louez ou mettez en location vos objets en quelques étapes simples.
+            </p>
+        </div>
+        <div class="steps-container">
+            <div class="step-card">
+                <div class="step-number">01</div>
+                <i class="fas fa-user-plus step-icon"></i>
+                <h3>Créer un compte</h3>
+                <p>
+                    Inscrivez-vous gratuitement et complétez votre profil.
+                </p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">02</div>
+                <i class="fas fa-box-open step-icon"></i>
+                <h3>Choisir un objet</h3>
+                <p>
+                    Recherchez parmi les objets disponibles près de chez vous.
+                </p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">03</div>
+                <i class="fas fa-calendar-check step-icon"></i>
+                <h3>Faire une demande</h3>
+                <p>
+                    Sélectionnez les dates et envoyez votre demande de location.
+                </p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">04</div>
+                <i class="fas fa-credit-card step-icon"></i>
+                <h3>Effectuer le paiement</h3>
+                <p>
+                    Envoyez votre paiement selon les informations du propriétaire.
+                </p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">05</div>
+                <i class="fas fa-handshake step-icon"></i>
+                <h3>Profiter de la location</h3>
+                <p>
+                    Récupérez l'objet et profitez de votre location en toute sécurité.
+                </p>
+            </div>
+        </div>
+    </section>
+    <!-- --------------contact----------------- -->
+    <section class="contact-section" id="contact">
+        <div class="contact-header">
+            <h2>Contactez-nous</h2>
+            <p>
+                Une question, une suggestion ou un problème ?
+            Notre équipe est à votre écoute.
+            </p>
+        </div>
+        <div class="contact-container">
+            <!-- INFORMATIONS -->
+            <div class="contact-info">
+                <div class="contact-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h3>Adresse</h3>
+                        <p>
+                            Antananarivo, Madagascar
+                        </p>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <h3>Téléphone</h3>
+                        <p>
+                            +261 34 13 763 27
+                        </p>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h3>Email</h3>
+                        <p>
+                            contact@morarent.mg
+                        </p>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <h3>Disponibilité</h3>
+                        <p>
+                            Lundi - Samedi
+                            <br>
+                            08h00 - 18h00
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <!-- FORMULAIRE -->
+            <div class="contact-form">
+                <form method="POST" action="{% url 'contact' %}">
+                    {% csrf_token %}
+                    <input
+                        type="text"
+                        name="name"
+                        placeholder="Votre nom"
+                        required
+                    >
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Votre email"
+                        required
+                    >
+                    <input
+                        type="text"
+                        name="subject"
+                        placeholder="Sujet"
+                        required
+                    >
+                    <textarea
+                        name="message"
+                        rows="6"
+                        placeholder="Votre message..."
+                        required
+                    ></textarea>
+                    <button type="submit">
+                        Envoyer le message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+    <!-- -------------------------footer------------------------ -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h2 class="footer-logo">
+                    Mora
+                    <span>Rent</span>
+                </h2>
+                <p>
+                    La plateforme de location d'objets entre particuliers à Madagascar.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h3>
+                    Navigation
+                </h3>
+                <ul>
+                    <li>
+                        <a href="{% url 'home' %}">
+                            Accueil
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'product_view' %}">
+                            Produits
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            À propos
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'contact' %}">
+                            Contact
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>
+                    Services
+                </h3>
+                <ul>
+                    <li>
+                        Location d'objets
+                    </li>
+                    <li>
+                        Abonnements Premium
+                    </li>
+                    <li>
+                        Sécurité des paiements
+                    </li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>
+                    Contact
+                </h3>
+                <p>
+                    Antananarivo, Madagascar
+                </p>
+                <p>
+                    contact@morarent.mg
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 MoraRent - Tous droits réservés
+        </div>
+    </footer>
+    {% endblock content %}

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Témoignages - MoraRent Admin</title>
+
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        Mora<span>Rent</span>
+    </div>
+
+    <ul class="menu">
+
+        <li>
+            <a href="{% url 'home' %}">
+                <i class="fa-solid fa-house"></i>
+                <span>Accueil</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'admin' %}">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'utilisateur' %}">
+                <i class="fa-solid fa-users"></i>
+                <span>Utilisateurs</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'admin_product' %}">
+                <i class="fa-solid fa-box"></i>
+                <span>Produits</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'admin_subscriptions' %}">
+                <i class="fa-solid fa-crown"></i>
+                <span>Abonnements</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'admin_messages' %}">
+                <i class="fa-solid fa-envelope"></i>
+                <span>Messages</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'admin_testimonials' %}" class="active">
+                <i class="fa-solid fa-star"></i>
+                <span>Témoignages</span>
+            </a>
+        </li>
+
+    </ul>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+    <div class="admin-container">
+
+        <h1 class="admin-title">
+
+            Validation des témoignages
+
+        </h1>
+
+        <p class="admin-subtitle">
+
+            Approuvez ou refusez les avis avant leur publication.
+
+        </p>
+
+        <div class="admin-grid">
+
+            {% for testimonial in testimonials %}
+
+            <div class="admin-card">
+
+                <div class="testimonial-user">
+
+                    {% if testimonial.user.profil.avatar %}
+
+                    <div class="avatar-ring">
+
+                        <div class="avatar-inner">
+
+                            <img
+                                src="{{ testimonial.user.profil.avatar.url }}"
+                                alt=""
+                            >
+
+                        </div>
+
+                    </div>
+
+                    {% else %}
+
+                    <div class="avatar-ring">
+
+                        <div class="avatar-inner">
+
+                            {{ testimonial.user.username|first|upper }}
+
+                        </div>
+
+                    </div>
+
+                    {% endif %}
+
+                    <div>
+
+                        <h3>
+
+                            {{ testimonial.user.username }}
+
+                        </h3>
+
+                        <small>
+
+                            {{ testimonial.created_at|date:"d/m/Y H:i" }}
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <br>
+
+                <div class="testimonial-rating">
+
+                    {% for i in "12345" %}
+
+                        {% if forloop.counter <= testimonial.rating %}
+
+                            ⭐
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                </div>
+
+                <br>
+
+                <p>
+
+                    "{{ testimonial.content }}"
+
+                </p>
+
+                <br>
+
+                <div class="actions">
+
+                    <a
+                        href="{% url 'approve_testimonial' testimonial.id %}"
+                        class="btn-primary">
+
+                        Accepter
+
+                    </a>
+
+                    <a
+                        href="{% url 'reject_testimonial' testimonial.id %}"
+                        class="btn-danger">
+
+                        Refuser
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <div class="empty-state">
+
+                <h2>
+
+                    Aucun témoignage en attente
+
+                </h2>
+
+                <p>
+
+                    Tous les témoignages ont été traités.
+
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

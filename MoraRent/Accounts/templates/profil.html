@@ -1,0 +1,397 @@
+{% extends "base.html" %}
+
+{% block title %}
+Profil
+{% endblock title %}
+
+{% block content %}
+<section class="profil-section">
+    <div class="profil-page">
+        <!-- ================= HEADER ================= -->
+        <div class="profil-header-card">
+            <div class="profil-header-top">
+                <!-- Avatar + Infos -->
+                <div class="profil-user-zone">
+                    <div class="profil-avatar-ring-profil">
+                        <div class="profil-avatar-inner-profil">
+                            {% if profil.avatar %}
+                            <img src="{{ profil.avatar.url }}" alt="">
+                            {% else %}
+                            <div class="profil-avatar">
+                                {{ profil.user.username|first|upper }}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="profil-header-info">
+                        <h1 class="profile-name">
+                            {{ profil.user.username }}
+                        </h1>
+                        <p class="profil-role">
+                            {{ profil.telephone }}
+                        </p>
+                        <div class="profile-stats">
+                            <div class="profil-stat">
+                                <strong>
+                                    {{ total_products }}
+                                </strong>
+                                <span>
+                                    Objets
+                                </span>
+                            </div>
+                            <div class="profil-stat">
+                                <strong>
+                                    {{ total_borrows }}
+                                </strong>
+                                <span>
+                                    Locations
+                                </span>
+                            </div>
+                            <div class="profil-stat">
+                                <strong>
+                                    {{ average_rating }}
+                                </strong>
+                                <span>
+                                    <span>
+                                        {{ total_reviews }} avis
+                                    </span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="profil-action-row">
+                            {% if user.is_authenticated and user.id == profil.user.id %}
+                            <a href="{% url 'profil_update' %}">
+                                <button class="profil-btn-primary">
+                                    Modifier le profil
+                                </button>
+                            </a>
+                            <a href="{% url 'product_borrow' %}">
+                                <button class="profil-btn-primary">
+                                    Demande de location
+                                </button>
+                            </a>
+                            {% else %}
+                            <button class="profil-btn-ghost">
+                                Signaler
+                            </button>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <!-- CIN -->
+                <div class="subscription-card">
+                    {% if subscription.plan == 'free' %}
+                    <span class="plan-badge free-plan">
+                        🆓 Plan Gratuit
+                    </span>
+                    <p>
+                        Maximum 5 produits publiés.
+                    </p>
+                    {% elif subscription.plan == 'premium' %}
+                    <span class="plan-badge premium-plan">
+                        ⭐ Plan Premium
+                    </span>
+                    <p>
+                        Produits illimités et statistiques avancées.
+                    </p>
+                    {% elif subscription.plan == 'business' %}
+                    <span class="plan-badge business-plan">
+                        🏢 Plan Business
+                    </span>
+                    <p>
+                        Boutique professionnelle et catalogue illimité.
+                    </p>
+                    {% endif %}
+
+                    {% if subscription.plan == 'free' %}
+                    <a href="{% url 'subscriptions' %}" class="upgrade-btn">
+                        Passer Premium
+                    </a>
+                    {% endif %}
+                </div>
+                <div class="profil-cin-container">
+                    <div class="profil-cin-card">
+                        <h4>CIN Recto</h4>
+                        {% if profil.cin_recto %}
+                        <img
+                            src="{{ profil.cin_recto.url }}"
+                            alt="CIN Recto"
+                            class="cin-image"
+                            onclick="openImage(this.src)"
+                        >
+                        {% endif %}
+                    </div>
+                    <div class="profil-cin-card">
+                        <h4>CIN Verso</h4>
+                        {% if profil.cin_verso %}
+                        <img
+                            src="{{ profil.cin_verso.url }}"
+                            alt="CIN Verso"
+                            class="cin-image"
+                            onclick="openImage(this.src)"
+                        >
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- ================= DASHBOARD ================= -->
+        <div class="profil-dashboard">
+
+    <!-- Avis -->
+    <div class="dashboard-card">
+
+        <h2>
+            Avis des emprunteurs
+        </h2>
+
+        <div class="dashboard-scroll">
+
+            {% for review in reviews %}
+
+            <div class="review-card">
+
+                <h4>
+                    {{ review.reviewer.username }}
+                </h4>
+
+                <p>
+                    ⭐ {{ review.rating }}/5
+                </p>
+
+                <p>
+                    {{ review.comment }}
+                </p>
+
+            </div>
+
+            {% empty %}
+
+            <p>
+                Aucun avis pour le moment.
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <!-- Contact -->
+
+    <div class="dashboard-card">
+
+        <h2>
+            Informations de contact
+        </h2>
+
+        <div class="dashboard-scroll">
+
+            <div class="contact-row">
+                <span>Téléphone</span>
+                <strong>{{ profil.telephone }}</strong>
+            </div>
+
+            <div class="contact-row">
+                <span>Email</span>
+                <strong>{{ profil.user.email }}</strong>
+            </div>
+
+            <div class="contact-row">
+                <span>Adresse</span>
+                <strong>{{ profil.addresse }}</strong>
+            </div>
+
+            <div class="contact-row">
+                <span>CIN</span>
+                <strong>{{ profil.cin }}</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Produits -->
+
+    <div class="dashboard-card">
+
+        <h2>
+            Objets mis en location
+        </h2>
+
+        <div class="dashboard-scroll">
+
+            {% for product in products %}
+
+            <div class="product-mini-card">
+
+                <img src="{{ product.image.url }}" alt="">
+
+                <div>
+
+                    <h4>
+                        {{ product.title }}
+                    </h4>
+
+                    {% if product.validation_status == 'pending' %}
+
+                    <span class="product-status pending">
+
+                        ⏳ En attente de validation
+
+                    </span>
+
+                    {% elif product.validation_status == 'approved' %}
+
+                    <span class="product-status approved">
+
+                        ✅ Publié
+
+                    </span>
+
+                    {% elif product.validation_status == 'rejected' %}
+
+                    <span class="product-status rejected">
+
+                        ❌ Refusé
+
+                    </span>
+
+                    {% endif %}
+
+                    {% if product.validation_status == 'rejected' %}
+
+                    <div class="rejection-box">
+
+                        <strong>
+                            Motif :
+                        </strong>
+
+                        {{ product.admin_comment }}
+
+                    </div>
+
+                    {% endif %}
+
+                    <p>
+                        {{ product.price_per_day }} Ar / jour
+                    </p>
+
+                    <span>
+                        {{ product.statut }}
+                    </span>
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <p>
+                Aucun objet publié.
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <!-- Historique -->
+
+    <div class="dashboard-card">
+
+        <h2>
+            Historique des locations
+        </h2>
+
+        <div class="dashboard-scroll">
+
+            {% for borrow in borrows %}
+
+            <div class="borrow-history">
+
+                <h4>
+                    {{ borrow.product.title }}
+                </h4>
+
+                <p>
+
+                    📅 Du
+
+                    {{ borrow.start_date|date:"d/m/Y" }}
+
+                    au
+
+                    {{ borrow.end_date|date:"d/m/Y" }}
+
+                </p>
+
+                <span class="borrow-status">
+
+                    {{ borrow.status }}
+
+                </span>
+
+            </div>
+
+            {% empty %}
+
+            <p>
+                Aucune location.
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+    </div>
+</section>
+<!-- Modal Image -->
+<div id="imageModal" class="image-modal">
+    <span class="close-modal" onclick="closeImage()">
+        &times;
+    </span>
+    <img id="modalImage" class="modal-content">
+</div>
+<script>
+
+function openImage(src){
+
+    document.getElementById(
+        "imageModal"
+    ).style.display = "flex";
+
+    document.getElementById(
+        "modalImage"
+    ).src = src;
+
+}
+
+function closeImage(){
+
+    document.getElementById(
+        "imageModal"
+    ).style.display = "none";
+
+}
+
+document.getElementById(
+    "imageModal"
+).addEventListener(
+    "click",
+    function(event){
+
+        if(event.target === this){
+
+            closeImage();
+
+        }
+
+    }
+);
+</script>
+{% endblock content %}

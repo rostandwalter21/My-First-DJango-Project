@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>MoraRent Admin</title>
+        {% load static %}
+        <link rel="stylesheet" href= {% static "css/admin.css" %}>
+    </head>
+    <body>
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <div class="logo">
+                Mora
+                <span>Rent</span>
+            </div>
+            <ul class="menu">
+                <li>
+                    <a href="{% url 'home' %}">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Acceuil</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'admin' %}" class="active">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'utilisateur' %}">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Utilisateurs</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'admin_product' %}">
+                        <i class="fa-solid fa-box"></i>
+                        <span>Produits</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'admin_subscriptions' %}">
+                        <i class="fa-solid fa-calendar"></i>
+                        <span>Abonnement</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'admin_messages' %}">
+                        <i class="fa-solid fa-credit-card"></i>
+                        <span>Messages</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'admin_testimonials' %}">
+                        <i class="fa-solid fa-star"></i>
+                        <span>Testimonial</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <!-- MAIN -->
+        <div class="main">
+            <!-- TOPBAR -->
+            <div class="topbar">
+                <div>
+                    <h1>
+                        Bonjour {{ user.username }} 👋
+                    </h1>
+                    <p>
+                        Bienvenue sur votre tableau de bord MoraRent
+                    </p>
+                </div>
+                <div class="topbar-right">
+                    <div class="notification-btn">
+                        <i class="fa-solid fa-bell"></i>
+                        <span class="notif-count">
+                            {{ pending_products|default:"0" }}
+                        </span>
+                    </div>
+                    <div class="admin-profile">
+                        <div class="avatar-ring">
+                            <div class="avatar-inner">
+                                {% if profil.avatar %}
+                                <img src="{{ profil.avatar.url }}">
+                                {% else %}
+
+                    {{ user.username|first|upper }}
+
+                    {% endif %}
+                            </div>
+                        </div>
+                        <div>
+                            <h4>{{ user.username }}</h4>
+                            <span>Administrateur</span>
+                        </div>
+                    </div>
+                    <a href="{% url 'logout' %}" class="logout-btn">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        Déconnexion
+                    </a>
+                </div>
+            </div>
+            <!-- CARDS -->
+            <div class="cards">
+                <div class="card green">
+                    <h3>Utilisateurs</h3>
+                    <h1>{{ total_users }}</h1>
+                    <p>+{{ new_users_today }} aujourd'hui</p>
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <div class="card blue">
+                    <h3>Produits</h3>
+                    <h1>{{ total_products }}</h1>
+                    <p>Produits enregistrés</p>
+                    <i class="fa-solid fa-box"></i>
+                </div>
+                <div class="card orange">
+                    <h3>Emprunts</h3>
+                    <h1>{{ total_borrows }}</h1>
+                    <p>{{ pending_borrows }} en attente</p>
+                    <i class="fa-solid fa-handshake"></i>
+                </div>
+                <div class="card red">
+                    <h3>Paiements</h3>
+                    <h1>{{ pending_payments }}</h1>
+                    <p>À vérifier</p>
+                    <i class="fa-solid fa-money-bill"></i>
+                </div>
+            </div>
+            <div class="quick-actions">
+                <a href="{% url 'admin_products' %}" class="action-card">
+                    <i class="fa-solid fa-box"></i>
+                    <span>Validation Produits</span>
+                </a>
+                <a href="{% url 'utilisateur' %}" class="action-card">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Utilisateurs</span>
+                </a>
+                <a href="{% url 'admin_messages' %}" class="action-card">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>Messages</span>
+                </a>
+                <a href="{% url 'admin_testimonials' %}" class="action-card">
+                    <i class="fa-solid fa-star"></i>
+                    <span>Témoignages</span>
+                </a>
+            </div>
+            <!-- GRID -->
+            {% comment %}
+            <div class="grid">
+                <!-- ACTIVITIES -->
+                <div class="box">
+                    <div class="box-title">
+                        <h2>Activités récentes</h2>
+                    </div>
+                    <div class="activity">
+                        <div class="activity-icon">
+                            <i class="fa-solid fa-box"></i>
+                        </div>
+                        <div>
+                            <p>Jean a publié une perceuse Bosch</p>
+                            <span>Il y a 5 minutes</span>
+                        </div>
+                    </div>
+                    <div class="activity">
+                        <div class="activity-icon">
+                            <i class="fa-solid fa-motorcycle"></i>
+                        </div>
+                        <div>
+                            <p>Marie a loué une moto</p>
+                            <span>Il y a 20 minutes</span>
+                        </div>
+                    </div>
+                    <div class="activity">
+                        <div class="activity-icon">
+                            <i class="fa-solid fa-credit-card"></i>
+                        </div>
+                        <div>
+                            <p>Nouveau paiement à vérifier</p>
+                            <span>Il y a 1 heure</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- PAYMENTS -->
+                <div class="box">
+                    <div class="box-title">
+                        <h2>Paiements</h2>
+                    </div>
+                    <table>
+                        <tr>
+                            <th>User</th>
+                            <th>Statut</th>
+                        </tr>
+                        <tr>
+                            <td>Jean</td>
+                            <td>
+                                <span class="status pending">
+                                    Pending
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Marie</td>
+                            <td>
+                                <span class="status success">
+                                    Validé
+                                </span>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            {% endcomment %}
+            <!-- TESTIMONIALS -->
+            {% comment %}
+            <div class="box">
+                <div class="box-title">
+                    <h2>⭐ Témoignages en attente</h2>
+                </div>
+                <table>
+                    <tr>
+                        <th>Utilisateur</th>
+                        <th>Type</th>
+                        <th>Note</th>
+                        <th>Message</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                    <tr>
+                        <td>Jean R.</td>
+                        <td>Avis utilisateur</td>
+                        <td>⭐⭐⭐⭐⭐</td>
+                        <td>Très bon utilisateur</td>
+                        <td>
+                            <span class="status pending">
+                                En attente
+                            </span>
+                        </td>
+                        <td class="actions">
+                            <button class="btn approve">
+                                ✔ Approuver
+                            </button>
+                            <button class="btn reject">
+                                ✖ Rejeter
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Marie L.</td>
+                        <td>Avis site</td>
+                        <td>⭐⭐⭐⭐</td>
+                        <td>Plateforme très pratique</td>
+                        <td>
+                            <span class="status pending">
+                                En attente
+                            </span>
+                        </td>
+                        <td class="actions">
+                            <button class="btn approve">
+                                ✔ Approuver
+                            </button>
+                            <button class="btn reject">
+                                ✖ Rejeter
+                            </button>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            {% endcomment %}
+        </div>
+    </body>
+</html>
